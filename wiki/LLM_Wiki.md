@@ -1,9 +1,7 @@
-**Summary:** A pattern for building a persistent, compounding personal knowledge base where an LLM incrementally writes and maintains a structured wiki of markdown files, rather than re-deriving knowledge from raw documents on every query.
-
-**Tags:** concept, ai, llm, agent, markdown, rag, research, obsidian
-
-**Last updated:** 2026-05-03
-
+---
+summary: "A pattern for building a persistent, compounding personal knowledge base where an LLM incrementally writes and maintains a structured wiki of markdown files, rather than re-deriving knowledge from raw documents on every query."
+tags: [concept, ai, llm, agent, markdown, rag, research]
+last_updated: 2026-05-03
 ---
 
 ## Core idea

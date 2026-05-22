@@ -1,9 +1,8 @@
-# LLM Wiki — Prashanth Xavier
+# LLM Wiki
 
 ## What this is
 
-A personal knowledge base for Prashanth's research, newsletter work, and AI/data engineering
-knowledge — maintained by Claude. Not a RAG system. No embeddings. No vector database.
+A personal knowledge base maintained by Claude. Not a RAG system. No embeddings. No vector database.
 
 The core idea: when a new source is added, Claude doesn't just index it for retrieval.
 It reads it, extracts the key information, and integrates it into the existing wiki —
@@ -23,8 +22,8 @@ llm-wiki/
 └── wiki/             ← All wiki pages. Claude owns this folder entirely.
 ```
 
-**raw/** accepts: any text — articles clipped with Obsidian Web Clipper, PDFs converted to Markdown,
-meeting notes, research papers, newsletter drafts, tool documentation, copied threads.
+**raw/** accepts: any text — articles clipped with a web clipper, PDFs converted to Markdown,
+meeting notes, research papers, tool documentation, copied threads.
 
 **wiki/** contains one .md file per source or topic. The default is **one page per source** —
 a rich summary of the source's key ideas, arguments, and connections. Only create separate
@@ -35,15 +34,14 @@ Naming: `Topic_Name.md`, `Tool_Name.md`, `Person_Name.md` — title case, unders
 
 ## Wiki page format
 
-Every wiki page must follow this format exactly:
+Every wiki page must follow this format exactly. Pages use YAML front matter for machine-readable
+metadata, followed by Markdown content.
 
 ```markdown
-**Summary:** [One sentence. Used to decide relevance without reading the full page.]
-
-**Tags:** [tag1, tag2, tag3]
-
-**Last updated:** YYYY-MM-DD
-
+---
+summary: "One sentence. Used to decide relevance without reading the full page."
+tags: [tag1, tag2, tag3]
+last_updated: YYYY-MM-DD
 ---
 
 [Page content — ## subheadings, bullet points, tables as appropriate]
@@ -53,14 +51,18 @@ Every wiki page must follow this format exactly:
 ```
 
 **Summary rules:**
-- Exactly one sentence. This is the only line Claude reads when scanning for relevance.
+- Exactly one sentence, in quotes. This is the primary signal used by Claude and AI harnesses
+  to decide relevance without reading the full page.
 - Must answer "what is this page about?" with enough precision to act on.
 - Bad: "This page is about a tool." Good: "OpenDataLoader converts PDFs to Markdown locally at 100+ pages/second for RAG pipelines."
 
+**Tag rules:**
+- Use YAML list format: `[tag1, tag2, tag3]`
+- Tags must come from the vocabulary below. Do not invent new tags.
+
 **Tag vocabulary for this wiki:**
 `data-engineering` `ai` `llm` `tool` `person` `company` `concept` `pipeline` `rag` `mcp`
-`newsletter-candidate` `newsletter-published` `tried-it` `python` `databricks` `obsidian`
-`markdown` `agent` `research`
+`tried-it` `python` `markdown` `agent` `research`
 
 **Internal links:** Use [[Page Name]] to link between wiki pages. Only link to existing pages
 or pages you are about to create in the same session.
@@ -112,7 +114,7 @@ Trigger: any question asked while in this directory.
 Trigger: "lint the wiki" or "run wiki lint"
 
 Check and report:
-- 🔴 Pages missing Summary, Tags, or Last updated
+- 🔴 Pages missing summary, tags, or last_updated in their front matter
 - 🔴 Broken [[internal links]] pointing to non-existent pages
 - 🟡 Orphan pages with no inbound links from other pages
 - 🟡 Pages not updated in 30+ days that may be stale
@@ -139,8 +141,8 @@ The index is a catalog of every wiki page in table format. Update it every time 
 
 | Page | Category | Tags | Summary |
 |------|----------|------|---------|
-| [[LLM_Wiki]] | Concept | concept, ai, llm, agent, rag, research | Karpathy's pattern for building a persistent, compounding personal knowledge base |
-| [[OpenDataLoader]] | Tool | tool, python, rag | Converts PDFs to clean Markdown locally for RAG pipelines |
+| [[My_Topic]] | Concept | concept, ai, research | One-sentence summary of what this page covers. |
+| [[My_Tool]] | Tool | tool, python | One-sentence summary of what this tool does. |
 ```
 
 ## log.md format
@@ -148,14 +150,14 @@ The index is a catalog of every wiki page in table format. Update it every time 
 Append-only. Never edit old entries. One entry per session or significant action.
 
 ```
-## [2026-05-03] ingest | Karpathy LLM Wiki gist
-Pages created: LLM_Wiki, Andrej_Karpathy
+## [YYYY-MM-DD] ingest | Source title
+Pages created: Page_Name
 Pages updated: —
 Contradictions: none
 
-## [2026-05-03] query | What tools exist for PDF to Markdown conversion?
-Answer drawn from: OpenDataLoader, RAG_Pipelines
-Gap identified: no page for Docling or Marker yet
+## [YYYY-MM-DD] query | Question summary
+Answer drawn from: Page_Name, Other_Page
+Gap identified: no page for X yet
 ```
 
 ## Hard rules

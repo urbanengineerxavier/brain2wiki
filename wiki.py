@@ -13,6 +13,11 @@ import os
 import re
 from pathlib import Path
 from dataclasses import dataclass, field
+try:
+    import yaml
+    _YAML_AVAILABLE = True
+except ImportError:
+    _YAML_AVAILABLE = False
 
 WIKI_DIR = Path(__file__).parent / "wiki"
 
@@ -48,15 +53,30 @@ def load_pages() -> list[Page]:
         text = path.read_text(encoding="utf-8")
         page = Page(name=path.stem, path=path, body=text)
 
-        # extract Summary line
-        m = re.search(r"\*\*Summary:\*\*\s*(.+)", text)
-        if m:
-            page.summary = m.group(1).strip()
-
-        # extract Tags line
-        m = re.search(r"\*\*Tags:\*\*\s*(.+)", text)
-        if m:
-            page.tags = [t.strip() for t in m.group(1).split(",")]
+        # extract YAML front matter (--- ... ---)
+        fm_match = re.match(r"^---\n(.*?\n)---\n", text, re.DOTALL)
+        if fm_match:
+            fm_text = fm_match.group(1)
+            if _YAML_AVAILABLE:
+                try:
+                    fm = yaml.safe_load(fm_text)
+                    if isinstance(fm, dict):
+                        page.summary = str(fm.get("summary", "")).strip('"')
+                        raw_tags = fm.get("tags", [])
+                        if isinstance(raw_tags, list):
+                            page.tags = [str(t).strip() for t in raw_tags]
+                        elif isinstance(raw_tags, str):
+                            page.tags = [t.strip() for t in raw_tags.split(",")]
+                except Exception:
+                    pass
+            else:
+                # fallback: simple regex extraction from YAML block
+                m = re.search(r'^summary:\s*"?([^"\n]+)"?', fm_text, re.MULTILINE)
+                if m:
+                    page.summary = m.group(1).strip()
+                m = re.search(r'^tags:\s*\[([^\]]+)\]', fm_text, re.MULTILINE)
+                if m:
+                    page.tags = [t.strip() for t in m.group(1).split(",")]
 
         pages.append(page)
     return pages

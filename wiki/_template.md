@@ -6,7 +6,7 @@ last_updated: YYYY-MM-DD
 
 ## Overview
 
-[2–4 sentences. What is this? Why does it matter to a data engineer?]
+[2–4 sentences. What is this? Why does it matter?]
 
 ## Key Facts
 
@@ -17,10 +17,6 @@ last_updated: YYYY-MM-DD
 ## How It Works
 
 [Optional — for tools and concepts. Skip for people.]
-
-## Relevance to Newsletter
-
-[Is this a newsletter candidate? Has it been published? Edition number if so.]
 
 ## Related
 
